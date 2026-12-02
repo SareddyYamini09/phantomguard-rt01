@@ -1,0 +1,9 @@
+store_id,store_name,store_size,store_format,city_tier
+STR-001,Metro Flagship Koramangala,Large,Hypermarket,Tier 1
+STR-002,Central Plaza Indiranagar,Large,Hypermarket,Tier 1
+STR-003,Highland Market Jubilee,Medium,Supermarket,Tier 1
+STR-004,Riverside Mart Banjara,Medium,Supermarket,Tier 2
+STR-005,City Center Madhapur,Medium,Supermarket,Tier 1
+STR-006,Greenfield Express,Small,Express,Tier 2
+STR-007,Station Square Express,Small,Express,Tier 3
+STR-008,Lakeview Superstore,Large,Hypermarket,Tier 2

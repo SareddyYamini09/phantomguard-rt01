@@ -1,0 +1,4 @@
+date,store_id,units_sold,unit_price
+2025-12-01,STR-001,4,120.0
+not-a-valid-date,STR-001,-3,120.0
+2025-12-02,STR-001,2,120.0

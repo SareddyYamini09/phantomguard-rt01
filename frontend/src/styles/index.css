@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --pg-teal: #1B3540;
+  --pg-teal-hover: #142830;
+  --pg-white: #FFFFFF;
+  --pg-bg: #F5F3EF;
+  --pg-purple: #373052;
+  --pg-orange: #E98B45;
+  --pg-border: #E8ECEB;
+  --pg-text: #202426;
+  --pg-text-muted: #5B6468;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--pg-bg);
+  color: var(--pg-text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Responsive accessible table wrapper (modern-web-guidance: responsive-table) */
+.table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.table-wrapper:focus-visible {
+  outline: 2px solid var(--pg-teal);
+  outline-offset: 2px;
+}
+
+/* Accessible post-interaction form validation (modern-web-guidance: validate-input-after-interaction) */
+input.pg-input:is(:user-invalid, .user-invalid-fallback),
+select.pg-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #C2410C;
+  background-color: #FFF7ED;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--pg-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD2D0;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9AA5A2;
+}
