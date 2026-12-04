@@ -13,7 +13,9 @@ import type {
   ValidationReport,
 } from "@/types/api";
 
-const API_BASE = "/api";
+const RAW_API_ORIGIN =
+  (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim().replace(/\/+$/, "") ?? "";
+const API_BASE = `${RAW_API_ORIGIN}/api`;
 
 let authToken: string | null = null;
 let onUnauthorizedCallback: (() => void) | null = null;
@@ -53,7 +55,10 @@ async function request<T>(url: string, init?: RequestInit, skipAuth = false): Pr
         errMsg = data.detail.message;
       }
     } catch {
-      if (res.status >= 500) {
+      if (res.status === 405 || (res.status === 404 && !RAW_API_ORIGIN && window.location.hostname.endsWith("github.io"))) {
+        errMsg =
+          "Backend API unavailable: GitHub Pages hosts only the static React frontend. Host the FastAPI backend separately and configure VITE_API_BASE_URL.";
+      } else if (res.status >= 500) {
         errMsg =
           "Backend server error or unreachable (port 8001). Make sure the FastAPI backend is running.";
       }
